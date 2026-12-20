@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\LivreRequest;
 use App\Http\Resources\LivreResource;
 use App\Models\Livre;
 
@@ -22,5 +23,14 @@ class LivreController extends Controller
         }
 
         return new LivreResource($livre);
+    }
+
+    public function store(LivreRequest $request)
+    {
+        $livre = Livre::create($request->validated());
+
+        return (new LivreResource($livre))
+            ->response()
+            ->setStatusCode(201);
     }
 }
