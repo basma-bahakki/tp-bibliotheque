@@ -33,4 +33,30 @@ class LivreController extends Controller
             ->response()
             ->setStatusCode(201);
     }
+
+    public function update(LivreRequest $request, $id)
+    {
+        $livre = Livre::find($id);
+
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        $livre->update($request->validated());
+
+        return new LivreResource($livre);
+    }
+
+    public function destroy($id)
+    {
+        $livre = Livre::find($id);
+
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        $livre->delete();
+
+        return response()->json(['message' => 'Livre supprimé avec succès'], 200);
+    }
 }
